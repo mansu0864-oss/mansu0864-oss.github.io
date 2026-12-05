@@ -216,6 +216,11 @@
   .pcard .ph{display:block; aspect-ratio:1/1; overflow:hidden; background:var(--bg-2)}
   .pcard .ph img{width:100%; height:100%; object-fit:cover; aspect-ratio:1/1}
   .pcard .ph.noimg{display:grid; place-items:center; font-size:28px; color:var(--muted)}
+  .pcard .ph .sp{display:block; width:100%; height:100%; background-repeat:no-repeat}
+  .panel .photo .sp{display:block; width:100%; aspect-ratio:1/1; background-repeat:no-repeat}
+  .mapstatic{display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; height:290px; background:var(--bg-2); color:var(--muted); font-size:13.5px; text-align:center; padding:20px}
+  @media (min-width:860px){ .mapstatic{height:360px} }
+  .mapstatic b{color:var(--ink); font-family:'Hahmlet',serif; font-size:17px}
   .pcard .body{display:flex; padding:11px 12px 13px; flex-direction:column; gap:3px; flex:1}
   .pcard .name{display:block; font-size:13.5px; font-weight:600; line-height:1.42; letter-spacing:-.01em;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -416,7 +421,7 @@
       <p>대구·경북 최대 정원용품 전시장에서 직접 보고 고르세요.</p>
     </div>
     <div class="visit-grid">
-      <div class="mapbox">
+      <div class="mapbox" id="mapbox">
         <iframe src="https://maps.google.com/maps?q=35.9357943,128.8728894&amp;z=15&amp;hl=ko&amp;output=embed" title="신흥조경자재 위치" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <div class="info">
@@ -544,11 +549,21 @@
     grid.style.display = total ? 'grid' : 'none';
   }
 
+  var GRID = 10;
+  function photoHTML(p){
+    if (!p[5]) return '<span class="ph noimg">🌿</span>';
+    if (p[5].indexOf('s:') === 0){
+      var a = p[5].split(':'); var cell = parseInt(a[2],10)||0;
+      var r = Math.floor(cell/GRID), c = cell%GRID;
+      var pos = (c*100/(GRID-1)).toFixed(2)+'% '+(r*100/(GRID-1)).toFixed(2)+'%';
+      return '<span class="ph"><i class="sp" role="img" aria-label="'+esc(p[1])+'" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i></span>';
+    }
+    return '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async" width="480" height="480"></span>';
+  }
+
   function photoCard(p){
     var b = el('button','pcard');
-    var ph = p[5]
-      ? '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async" width="480" height="480"></span>'
-      : '<span class="ph noimg">🌿</span>';
+    var ph = photoHTML(p);
     b.innerHTML = ph +
       '<span class="body"><span class="name">'+esc(p[1])+'</span>'+
       '<span class="spec">'+esc(p[3]||catName(p[2]))+'</span>'+
@@ -573,6 +588,11 @@
     e.preventDefault(); q.value=''; query=''; box.classList.remove('has'); render(true); q.focus();
   });
 
+  if (D.nomap){
+    var mb = document.getElementById('mapbox');
+    if (mb) mb.innerHTML = '<div class="mapstatic"><b>신흥조경자재</b><div>경북 영천시 금호읍 교대리 70-2</div><div>아래 “지도 앱에서 열기”를 누르면 지도로 이동합니다.</div></div>';
+  }
+
   document.getElementById('nCat').textContent = CATS.length;
   document.getElementById('nProd').textContent = num(P.length);
   var np2 = document.getElementById('nProd2'); if(np2) np2.textContent = num(P.length);
@@ -596,7 +616,15 @@
 
   function openProduct(p){
     var cat = catName(p[2]);
-    var img = p[5] ? '<div class="photo"><img src="'+p[5]+'" alt="'+esc(p[1])+'"></div>' : '';
+    var img = '';
+    if (p[5] && p[5].indexOf('s:') === 0){
+      var a = p[5].split(':'); var cell = parseInt(a[2],10)||0;
+      var r = Math.floor(cell/GRID), c = cell%GRID;
+      var pos = (c*100/(GRID-1)).toFixed(2)+'% '+(r*100/(GRID-1)).toFixed(2)+'%';
+      img = '<div class="photo"><i class="sp" role="img" aria-label="'+esc(p[1])+'" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i></div>';
+    } else if (p[5]) {
+      img = '<div class="photo"><img src="'+p[5]+'" alt="'+esc(p[1])+'"></div>';
+    }
     var specs = '';
     if(p[3]) specs = '<dl class="sp"><dt>규격·재질</dt><dd>'+esc(p[3])+'</dd></dl>';
     var desc = p[4] ? '<p class="desc'+(p[5]?'':' small')+'">'+esc(p[4])+'</p>' : '';

@@ -214,7 +214,8 @@
   }
   .pcard:hover{transform:translateY(-2px)}
   .pcard .ph{display:block; aspect-ratio:1/1; overflow:hidden; background:var(--bg-2)}
-  .pcard .ph img{width:100%; height:100%; object-fit:cover}
+  .pcard .ph img{width:100%; height:100%; object-fit:cover; aspect-ratio:1/1}
+  .pcard .ph.noimg{display:grid; place-items:center; font-size:28px; color:var(--muted)}
   .pcard .body{display:flex; padding:11px 12px 13px; flex-direction:column; gap:3px; flex:1}
   .pcard .name{display:block; font-size:13.5px; font-weight:600; line-height:1.42; letter-spacing:-.01em;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -361,7 +362,7 @@
     </div>
     <div class="hero-stats">
       <div><strong id="nCat">14</strong><span>제품 카테고리</span></div>
-      <div><strong id="nProd">1,625</strong><span>블로그 등록 제품</span></div>
+      <div><strong id="nProd">1,136</strong><span>엄선한 제품</span></div>
       <div><strong>전국</strong><span>시공·배송 상담</span></div>
     </div>
   </div>
@@ -384,7 +385,7 @@
     <div class="sec-head">
       <p class="kicker">Catalog</p>
       <h2>전체 제품 찾아보기</h2>
-      <p>블로그에 올린 조경자재 <b id="nProd2">1,625</b>개를 카테고리와 검색으로 찾아볼 수 있습니다. 제품을 누르면 상세 안내와 원문 사진으로 이어집니다.</p>
+      <p>블로그에 올린 글 1,625건을 중복 없이 정리한 <b id="nProd2">1,136</b>개 제품입니다. 카테고리와 검색으로 찾아보고, 제품을 누르면 규격과 상담 안내, 원문 사진으로 이어집니다.</p>
     </div>
 
     <div class="search-row">
@@ -399,11 +400,10 @@
 
     <div class="result-meta">
       <span id="meta"></span>
-      <button class="toggle" id="toggle">전체 목록 보기</button>
+      <button class="toggle" id="showall">전체 펼치기</button>
     </div>
 
     <div class="grid" id="grid"></div>
-    <ul class="rows" id="rows" style="display:none"></ul>
     <div class="empty" id="empty" style="display:none">찾으시는 제품이 없습니다. 다른 이름으로 검색하시거나 전화로 문의해 주세요.</div>
   </div>
 </section>
@@ -492,10 +492,10 @@
 
   /* ---------- catalog ---------- */
   var chips = document.getElementById('chips');
-  var activeCat = -1, query = '', showAll = false, shown = 0, CHUNK = 60;
-  var grid = document.getElementById('grid'), rowsEl = document.getElementById('rows');
+  var activeCat = -1, query = '', CHUNK = 60, shown = 0, filtered = [];
+  var grid = document.getElementById('grid');
   var meta = document.getElementById('meta'), emptyEl = document.getElementById('empty');
-  var toggle = document.getElementById('toggle');
+  var more = document.getElementById('showall');
 
   function catName(i){ return CATS[i] ? CATS[i].name : ''; }
   function priceOf(id){ return PRICES[String(id)] || '전화 문의'; }
@@ -507,7 +507,7 @@
     var c = el('button','chip'+(idx===activeCat?' on':''),
       esc(label)+(count!=null?'<b>'+num(count)+'</b>':''));
     c.addEventListener('click', function(){
-      activeCat = idx; shown = 0;
+      activeCat = idx;
       [].forEach.call(chips.children, function(x){ x.classList.remove('on'); });
       c.classList.add('on');
       render(true);
@@ -524,93 +524,50 @@
     return true;
   }
 
-  function photoList(){
-    return P.filter(function(p){ return p[5] && match(p); });
-  }
-  function textList(){
-    return P.filter(function(p){ return !p[5] && match(p); });
-  }
-
   function render(reset){
-    if(reset){ grid.innerHTML=''; rowsEl.innerHTML=''; shown=0; }
-    var withPhoto = photoList(), rest = textList();
-    var total = withPhoto.length + rest.length;
-
-    meta.innerHTML = query
+    if(reset){
+      grid.innerHTML=''; shown=0;
+      filtered = P.filter(match);
+    }
+    var total = filtered.length;
+    var slice = filtered.slice(shown, shown + CHUNK);
+    for (var k=0;k<slice.length;k++) grid.appendChild(photoCard(slice[k]));
+    shown += slice.length;
+    if (reset) meta.innerHTML = query
       ? '검색 결과 <strong>'+num(total)+'</strong>개'
       : activeCat>=0
         ? '<strong>'+num(total)+'</strong>개 제품'
-        : '사진 <strong>'+withPhoto.length+'</strong>개 · 전체 <strong>'+num(total)+'</strong>개';
-
+        : '전체 <strong>'+num(total)+'</strong>개 제품';
+    more.style.display = shown < total ? 'inline' : 'none';
+    more.textContent = '전체 펼치기 (' + num(shown) + ' / ' + num(total) + ')';
     emptyEl.style.display = total ? 'none' : 'block';
-
-    // photo cards
-    if (reset) {
-      withPhoto.forEach(function(p){ grid.appendChild(photoCard(p)); });
-    }
-
-    // rows
-    var listMode = (query !== '' || activeCat >= 0) ? true : showAll;
-    rowsEl.style.display = listMode ? 'block' : 'none';
-    grid.style.display = (withPhoto.length ? 'grid' : 'none');
-
-    if (listMode) {
-      var src = rest;
-      if (reset) rowsEl.innerHTML = '';
-      var start = rowsEl.children.length;
-      var slice = src.slice(start, start + CHUNK);
-      slice.forEach(function(p, k){ rowsEl.appendChild(rowItem(p, start + k)); });
-      shown = start + slice.length;
-      more.style.display = shown < src.length ? 'block' : 'none';
-      more.textContent = '제품 더 보기 (' + num(shown) + ' / ' + num(src.length) + ')';
-    } else {
-      shown = 0;
-    }
-
-    toggle.textContent = showAll ? '사진 제품만 보기' : '전체 목록 보기';
-    toggle.style.display = (query || activeCat>=0) ? 'none' : 'inline';
+    grid.style.display = total ? 'grid' : 'none';
   }
 
   function photoCard(p){
     var b = el('button','pcard');
-    b.innerHTML = '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async"></span>'+
+    var ph = p[5]
+      ? '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async" width="480" height="480"></span>'
+      : '<span class="ph noimg">🌿</span>';
+    b.innerHTML = ph +
       '<span class="body"><span class="name">'+esc(p[1])+'</span>'+
       '<span class="spec">'+esc(p[3]||catName(p[2]))+'</span>'+
       '<span class="price">'+esc(priceOf(p[0]))+'</span></span>';
     b.addEventListener('click', function(){ openProduct(p); });
     return b;
   }
-  function rowItem(p, i){
-    var li = el('li');
-    var b = el('button','row');
-    b.innerHTML = '<span class="no">'+(i+1)+'</span>'+
-      '<span class="t"><b>'+esc(p[1])+'</b><span>'+esc(catName(p[2]))+(p[3]?' · '+esc(p[3]):'')+'</span></span>'+
-      '<span class="go">›</span>';
-    b.addEventListener('click', function(){ openProduct(p); });
-    li.appendChild(b);
-    return li;
-  }
 
-  var more = el('button','more'); more.style.display='none';
   more.addEventListener('click', function(){
-    var rest = textList(), start = rowsEl.children.length;
-    var slice = rest.slice(start, start + CHUNK);
-    slice.forEach(function(p,k){ rowsEl.appendChild(rowItem(p, start+k)); });
-    shown = start + slice.length;
-    more.style.display = shown < rest.length ? 'block' : 'none';
-    more.textContent = '제품 더 보기 (' + num(shown) + ' / ' + num(rest.length) + ')';
-  });
-  rowsEl.parentNode.insertBefore(more, rowsEl.nextSibling);
-
-  toggle.addEventListener('click', function(){
-    showAll = !showAll; render(true);
+    if (shown >= filtered.length) render(true); else render(false);
   });
 
   var q = document.getElementById('q'), box = document.getElementById('searchBox');
+  var qTimer = null;
   q.addEventListener('input', function(){
     query = q.value.trim().toLowerCase();
     box.classList.toggle('has', !!q.value);
-    render(true);
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ render(true); }, 120);
   });
   document.getElementById('clear').addEventListener('click', function(e){
     e.preventDefault(); q.value=''; query=''; box.classList.remove('has'); render(true); q.focus();

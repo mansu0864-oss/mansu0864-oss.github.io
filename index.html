@@ -179,6 +179,53 @@
     .fcard:nth-child(6) .fname{font-size:24px}
   }
 
+  /* ---------- stock deal ---------- */
+  .deal{padding:44px 0 10px}
+  .deal-card{
+    display:grid; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; overflow:hidden; box-shadow:var(--shadow);
+  }
+  @media (min-width:860px){ .deal-card{grid-template-columns:1.1fr .9fr; align-items:stretch} }
+  .deal-ph{position:relative; background:var(--bg-2); min-width:0}
+  .deal-ph .main{display:block; width:100%; padding:0; border:0; background:none; position:relative}
+  .deal-ph .main img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
+  @media (min-width:860px){ .deal-ph .main img{aspect-ratio:4/3} }
+  .deal-ph .main .badge{
+    position:absolute; left:12px; top:12px; background:#B56734; color:#FFF6EC;
+    font-size:11px; font-weight:700; letter-spacing:.05em; padding:6px 11px; border-radius:999px;
+  }
+  .deal-ph .main .zoom{
+    position:absolute; right:12px; bottom:12px; background:rgba(17,24,19,.62); color:#F6F2E6;
+    font-size:11.5px; font-weight:600; padding:6px 11px; border-radius:999px;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .deal-thumbs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:8px}
+  .deal-thumbs .thumb{padding:0; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--bg-2); line-height:0}
+  .deal-thumbs .thumb img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block}
+  .deal-info{padding:24px 22px 26px; display:flex; flex-direction:column; min-width:0}
+  .deal-info .kicker{margin:0; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--clay); font-weight:700}
+  .deal-info h2{
+    font-family:'Hahmlet',serif; font-weight:600; font-size:clamp(23px,5.2vw,30px);
+    letter-spacing:-.02em; line-height:1.28; margin:8px 0 8px;
+  }
+  .deal-info .lead{margin:0; font-size:13.5px; line-height:1.72; color:var(--muted)}
+  .deal-facts{list-style:none; margin:16px 0 14px; padding:0; border-top:1px solid var(--line)}
+  .deal-facts li{display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; align-items:baseline}
+  .deal-facts b{flex:none; width:46px; color:var(--muted); font-size:12px; font-weight:600}
+  .deal-facts span{flex:1; min-width:0}
+  .deal-price{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .deal-price strong{font-family:'Hahmlet',serif; font-size:36px; line-height:1; letter-spacing:-.02em; color:var(--green)}
+  .deal-price strong small{font-family:'Pretendard',sans-serif; font-size:15px; font-weight:600; margin-left:3px}
+  .deal-price span{font-size:11.5px; color:var(--muted)}
+  .deal-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px}
+  .deal-acts .btn{padding:13px; font-size:14px; border-radius:12px}
+  .deal-acts .btn.primary{background:var(--solid); color:#F6F3E9}
+  @media (prefers-color-scheme: dark){ .deal-acts .btn.primary{background:#2C5744} }
+  .deal-acts .btn.line{border:1px solid var(--line); background:var(--card); color:var(--ink)}
+  .deal-note{margin:10px 0 0; font-size:11.5px; color:var(--muted)}
+  .gal{display:block; margin:0 0 4px}
+  .gal img{display:block; width:100%; border-radius:12px; margin:0 0 10px}
+
   /* ---------- catalog ---------- */
   .catalog{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .search-row{display:flex; gap:10px; align-items:center; margin-bottom:14px}
@@ -348,6 +395,7 @@
       <span>신흥조경자재<small>SINHEUNG LANDSCAPE</small></span>
     </a>
     <nav class="nav">
+      <a href="#deal">재고 특가</a>
       <a href="#featured">추천 제품</a>
       <a href="#catalog">전체 제품</a>
       <a href="#visit">오시는 길</a>
@@ -378,6 +426,41 @@
       <div><strong id="nCat">14</strong><span>제품 카테고리</span></div>
       <div><strong id="nProd">1,136</strong><span>엄선한 제품</span></div>
       <div><strong>전국</strong><span>시공·배송 상담</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="deal" id="deal">
+  <div class="wrap">
+    <div class="deal-card">
+      <div class="deal-ph">
+        <button class="main js-gal" data-gal="0" aria-label="12지신상 사진 크게 보기">
+          <img src="f/12zisin_1.jpg" alt="화강암 12지신상 12기 정면" loading="lazy">
+          <span class="badge">재고 정리 특가</span>
+          <span class="zoom">사진 3장 보기</span>
+        </button>
+        <div class="deal-thumbs">
+          <button class="thumb js-gal" data-gal="0" aria-label="12지신상 정면 사진"><img src="f/12zisin_1.jpg" alt="" loading="lazy"></button>
+          <button class="thumb js-gal" data-gal="1" aria-label="12지신상 측면 사진"><img src="f/12zisin_2.jpg" alt="" loading="lazy"></button>
+          <button class="thumb js-gal" data-gal="2" aria-label="12지신상 근접 디테일"><img src="f/12zisin_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="deal-info">
+        <p class="kicker">Stock clearance</p>
+        <h2>화강암 12지신상<br>12기 풀세트</h2>
+        <p class="lead">자·축·인·묘·진·사·오·미·신·유·술·해, 열두 띠가 한 세트입니다. 높이 약 2.1m 천연 화강암 조각상 12기로, 절·공원·정원 입구에 한 줄로 세우거나 원형으로 배치합니다.</p>
+        <ul class="deal-facts">
+          <li><b>규격</b><span>높이 약 2.1m · 천연 화강암</span></li>
+          <li><b>구성</b><span>12지신 12기 한 세트 (세트 단위 판매)</span></li>
+          <li><b>설치</b><span>설치 포함 · 전국 시공 상담</span></li>
+        </ul>
+        <div class="deal-price"><strong>2,600<small>만원</small></strong><span>설치 포함 세트 가격</span></div>
+        <div class="deal-acts">
+          <a class="btn primary" href="tel:01097720864">전화 문의</a>
+          <button class="btn line js-gal" data-gal="0">사진 3장 보기</button>
+        </div>
+        <p class="deal-note">경북 영천 전시장에서 실물을 보실 수 있습니다. 가격과 규격은 현장 실측과 자재 상태에 따라 달라질 수 있습니다.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -608,6 +691,40 @@
 
   render(true);
 
+  /* ---------- stock deal gallery ---------- */
+  var DEAL_IMGS = [
+    ['f/12zisin_1.jpg', '화강암 12지신상 12기 정면'],
+    ['f/12zisin_2.jpg', '화강암 12지신상 측면'],
+    ['f/12zisin_3.jpg', '화강암 12지신상 근접 디테일']
+  ];
+  function openDeal(){
+    return '<button class="close" data-close aria-label="닫기">✕</button>'+
+      '<div class="inner">'+
+        '<span class="cat">재고 정리 특가</span>'+
+        '<h3 id="mName">화강암 12지신상 12기 풀세트</h3>'+
+        '<div class="pricebox"><span>가격</span><b>2,600만원 (설치 포함)</b></div>'+
+        '<dl class="sp"><dt>규격·재질</dt><dd>높이 약 2.1m · 천연 화강암 · 12기 풀세트</dd></dl>'+
+        '<div class="gal">'+ DEAL_IMGS.map(function(g,i){
+          return '<img id="gal'+i+'" src="'+g[0]+'" alt="'+esc(g[1])+'">';
+        }).join('') +'</div>'+
+        '<div class="acts">'+
+          '<a class="btn p" href="'+TEL+'">전화 문의</a>'+
+          '<button class="btn o" data-close>닫기</button>'+
+        '</div>'+
+        '<p style="font-size:11.5px;color:var(--muted);margin:6px 0 0">가격과 규격은 현장 실측과 자재 상태에 따라 달라질 수 있습니다.</p>'+
+      '</div>';
+  }
+  [].forEach.call(document.querySelectorAll('.js-gal'), function(b){
+    b.addEventListener('click', function(){
+      openSheet(openDeal());
+      var i = parseInt(b.getAttribute('data-gal'), 10) || 0;
+      if (i > 0){
+        var g = panel.querySelector('#gal' + i);
+        if (g) g.scrollIntoView({block:'start'});
+      }
+    });
+  });
+
   /* ---------- modal ---------- */
   var sheet = document.getElementById('sheet'), panel = document.getElementById('panel');
   function openSheet(html){
@@ -647,7 +764,10 @@
         specs+ desc+
         '<div class="acts">'+
           '<a class="btn p" href="'+TEL+'">전화 문의</a>'+
-          '<a class="btn o" href="'+BLOG+p[0]+'" target="_blank" rel="noopener">블로그 원문 보기</a>'+
+          ((D.noblog && D.noblog.indexOf(String(p[0])) >= 0)
+            ? '<button class="btn o" data-close>닫기</button>'+
+              '<p style="grid-column:1/-1;font-size:11.5px;color:var(--muted);margin:2px 0 0">블로그 원문이 없는 매장 신규 등록 제품입니다.</p>'
+            : '<a class="btn o" href="'+BLOG+p[0]+'" target="_blank" rel="noopener">블로그 원문 보기</a>')+
         '</div>'+
         '<p style="font-size:11.5px;color:var(--muted);margin:6px 0 0">가격과 규격은 현장 실측과 자재 상황에 따라 달라질 수 있습니다.</p>'+
       '</div>'

@@ -186,6 +186,7 @@
     border-radius:18px; overflow:hidden; box-shadow:var(--shadow);
   }
   @media (min-width:860px){ .deal-card{grid-template-columns:1.1fr .9fr; align-items:stretch} }
+  .deal-card + .deal-card{margin-top:18px}
   .deal-ph{position:relative; background:var(--bg-2); min-width:0}
   .deal-ph .main{display:block; width:100%; padding:0; border:0; background:none; position:relative}
   .deal-ph .main img{display:block; width:100%; height:auto}
@@ -461,6 +462,36 @@
         <p class="deal-note">경북 영천 전시장에서 실물을 보실 수 있습니다. 가격과 규격은 현장 실측과 자재 상태에 따라 달라질 수 있습니다.</p>
       </div>
     </div>
+    <div class="deal-card">
+      <div class="deal-ph">
+        <button class="main js-gal" data-deal="1" data-gal="0" aria-label="삼존불 석상 사진 크게 보기">
+          <img src="f/samjon_1.jpg" alt="높이 4m 화강암 삼존불 석상 정면" loading="lazy">
+          <span class="badge">신규 입고 · 국내 최저가</span>
+          <span class="zoom">사진 3장 보기</span>
+        </button>
+        <div class="deal-thumbs">
+          <button class="thumb js-gal" data-deal="1" data-gal="0" aria-label="삼존불 정면 사진"><img src="f/samjon_1.jpg" alt="" loading="lazy"></button>
+          <button class="thumb js-gal" data-deal="1" data-gal="1" aria-label="삼존불 측면 사진"><img src="f/samjon_2.jpg" alt="" loading="lazy"></button>
+          <button class="thumb js-gal" data-deal="1" data-gal="2" aria-label="삼존불 야적장 실물 사진"><img src="f/samjon_3.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="deal-info">
+        <p class="kicker">New arrival</p>
+        <h2>높이 4m 화강암<br>삼존불 석상</h2>
+        <p class="lead">좌측부터 지장보살·해수관음·미륵보살, 각 높이 약 4m 대형 화강암 불상 3분입니다. 연화좌대와 8각 좌대 부조, 향로·촛대 석탁까지 갖추어 그대로 모시면 예불 공간이 됩니다.</p>
+        <ul class="deal-facts">
+          <li><b>규격</b><span>높이 약 4m · 천연 화강암</span></li>
+          <li><b>구성</b><span>지장보살·해수관음·미륵보살 각 1기 (개별·일괄 상담)</span></li>
+          <li><b>포함</b><span>연화좌대·8각 좌대 부조 · 향로·촛대 석탁</span></li>
+        </ul>
+        <div class="deal-price"><strong>1,700<small>만원</small></strong><span>각 1기당 · 국내 최저가</span></div>
+        <div class="deal-acts">
+          <a class="btn primary" href="tel:01097720864">전화 문의</a>
+          <button class="btn line js-gal" data-deal="1" data-gal="0">사진 3장 보기</button>
+        </div>
+        <p class="deal-note">경북 영천 야적장에서 실물을 보실 수 있습니다. 전국 운반·설치 상담 가능하며, 가격과 규격은 현장 실측과 자재 상태에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -691,31 +722,56 @@
   render(true);
 
   /* ---------- stock deal gallery ---------- */
-  var DEAL_IMGS = [
-    ['f/12zisin_1.jpg', '화강암 12지신상 12기 정면'],
-    ['f/12zisin_2.jpg', '화강암 12지신상 측면'],
-    ['f/12zisin_3.jpg', '화강암 12지신상 근접 디테일']
+  var DEALS = [
+    {
+      cat: '재고 정리 특가',
+      name: '화강암 12지신상 12기 풀세트',
+      price: '2,600만원 (설치 포함)',
+      spec: '높이 약 2.1m · 천연 화강암 · 12기 풀세트',
+      imgs: [
+        ['f/12zisin_1.jpg', '화강암 12지신상 12기 정면'],
+        ['f/12zisin_2.jpg', '화강암 12지신상 측면'],
+        ['f/12zisin_3.jpg', '화강암 12지신상 근접 디테일']
+      ]
+    },
+    {
+      cat: '신규 입고 · 국내 최저가',
+      name: '높이 4m 화강암 삼존불 석상 (지장보살·해수관음·미륵보살)',
+      price: '17,000,000원 (각 1기당 · 국내 최저가)',
+      spec: '높이 약 4m · 천연 화강암 · 3기 (지장보살·해수관음·미륵보살)',
+      blog: '224507669623',
+      imgs: [
+        ['f/samjon_1.jpg', '높이 4m 화강암 삼존불 석상 정면'],
+        ['f/samjon_2.jpg', '삼존불 석상 측면'],
+        ['f/samjon_3.jpg', '영천 야적장의 삼존불 석상']
+      ]
+    }
   ];
-  function openDeal(){
+  function openDeal(d){
+    d = d || DEALS[0];
+    var blogBtn = d.blog
+      ? '<a class="btn o" href="'+BLOG+d.blog+'" target="_blank" rel="noopener">블로그 글 보기</a>'
+      : '<button class="btn o" data-close>닫기</button>';
     return '<button class="close" data-close aria-label="닫기">✕</button>'+
       '<div class="inner">'+
-        '<span class="cat">재고 정리 특가</span>'+
-        '<h3 id="mName">화강암 12지신상 12기 풀세트</h3>'+
-        '<div class="pricebox"><span>가격</span><b>2,600만원 (설치 포함)</b></div>'+
-        '<dl class="sp"><dt>규격·재질</dt><dd>높이 약 2.1m · 천연 화강암 · 12기 풀세트</dd></dl>'+
-        '<div class="gal">'+ DEAL_IMGS.map(function(g,i){
+        '<span class="cat">'+esc(d.cat)+'</span>'+
+        '<h3 id="mName">'+esc(d.name)+'</h3>'+
+        '<div class="pricebox"><span>가격</span><b>'+esc(d.price)+'</b></div>'+
+        '<dl class="sp"><dt>규격·재질</dt><dd>'+esc(d.spec)+'</dd></dl>'+
+        '<div class="gal">'+ d.imgs.map(function(g,i){
           return '<img id="gal'+i+'" src="'+g[0]+'" alt="'+esc(g[1])+'">';
         }).join('') +'</div>'+
         '<div class="acts">'+
           '<a class="btn p" href="'+TEL+'">전화 문의</a>'+
-          '<button class="btn o" data-close>닫기</button>'+
+          blogBtn+
         '</div>'+
         '<p style="font-size:11.5px;color:var(--muted);margin:6px 0 0">가격과 규격은 현장 실측과 자재 상태에 따라 달라질 수 있습니다.</p>'+
       '</div>';
   }
   [].forEach.call(document.querySelectorAll('.js-gal'), function(b){
     b.addEventListener('click', function(){
-      openSheet(openDeal());
+      var di = parseInt(b.getAttribute('data-deal'), 10) || 0;
+      openSheet(openDeal(DEALS[di]));
       var i = parseInt(b.getAttribute('data-gal'), 10) || 0;
       if (i > 0){
         var g = panel.querySelector('#gal' + i);

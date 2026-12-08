@@ -127,6 +127,34 @@
   .hero-stats div span{display:block; font-size:11px; color:#C9C6B7; letter-spacing:.04em}
   .hero-stats div strong{font-family:'Hahmlet',serif; font-size:22px; font-weight:600; letter-spacing:-.01em}
 
+  /* ---------- top category bar ---------- */
+  section[id]{scroll-margin-top:66px}
+  .topcats{background:var(--bg-2); border-bottom:1px solid var(--line); padding:15px 0 13px}
+  .tc-head{display:flex; align-items:baseline; gap:10px; margin:0 0 10px}
+  .tc-head h2{font-family:'Hahmlet',serif; font-size:15.5px; font-weight:600; letter-spacing:-.01em; margin:0}
+  .tc-head span{margin-left:auto; font-size:11.5px; color:var(--muted); white-space:nowrap}
+  .tc-scroll{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:0; padding:0}
+  .tc-chip{
+    display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+    padding:7px 10px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font-size:11.5px; line-height:1.4;
+    text-align:left; transition:.15s; box-shadow:0 1px 1px rgba(27,33,28,.03);
+  }
+  .tc-chip b{flex:none; font-weight:600; font-size:10.5px; color:var(--muted); margin:0}
+  .tc-chip:hover{border-color:var(--leaf)}
+  .tc-chip.on{background:var(--solid); border-color:var(--solid); color:#F6F3E9; font-weight:600}
+  .tc-chip.on b{color:rgba(246,243,233,.72)}
+  @media (min-width:820px){
+    .topcats{padding:18px 0 15px}
+    .tc-head h2{font-size:17px}
+    .tc-scroll{display:flex; flex-wrap:wrap; gap:9px}
+    .tc-chip{
+      display:inline-flex; justify-content:flex-start; padding:10px 16px;
+      border-radius:999px; font-size:13.5px; line-height:1.5;
+    }
+    .tc-chip b{margin-left:6px; font-size:11px}
+  }
+
   /* ---------- section ---------- */
   section{padding:52px 0}
   .sec-head{margin-bottom:22px}
@@ -430,6 +458,16 @@
   </div>
 </section>
 
+<section class="topcats" id="cats">
+  <div class="wrap">
+    <div class="tc-head">
+      <h2>정원용품 카테고리</h2>
+      <span>눌러서 해당 제품만 보기</span>
+    </div>
+    <div class="tc-scroll" id="topCats"></div>
+  </div>
+</section>
+
 <section class="deal" id="deal">
   <div class="wrap">
     <div class="deal-card">
@@ -619,6 +657,7 @@
 
   /* ---------- catalog ---------- */
   var chips = document.getElementById('chips');
+  var topCats = document.getElementById('topCats');
   var activeCat = -1, query = '', CHUNK = 60, shown = 0, filtered = [];
   var grid = document.getElementById('grid');
   var meta = document.getElementById('meta'), emptyEl = document.getElementById('empty');
@@ -630,20 +669,48 @@
   // haystack for search
   P.forEach(function(p){ p.push((p[1]+' '+p[3]+' '+catName(p[2])).toLowerCase()); });
 
-  function addChip(label, count, idx){
-    var c = el('button','chip'+(idx===activeCat?' on':''),
-      esc(label)+(count!=null?'<b>'+num(count)+'</b>':''));
-    c.addEventListener('click', function(){
-      activeCat = idx;
-      [].forEach.call(chips.children, function(x){ x.classList.remove('on'); });
-      c.classList.add('on');
-      render(true);
-      document.getElementById('catalog').scrollIntoView({behavior:'smooth', block:'start'});
+  var CHIP_SET = [{label:'전체', count:P.length, idx:-1}];
+  CATS.forEach(function(c, i){ CHIP_SET.push({label:c.name, count:c.count, idx:i}); });
+
+  function buildChips(box, cls){
+    if (!box) return;
+    box.innerHTML = '';
+    CHIP_SET.forEach(function(it){
+      var c = el('button', cls + (it.idx===activeCat ? ' on' : ''),
+        esc(it.label) + (it.count!=null ? '<b>'+num(it.count)+'</b>' : ''));
+      c.setAttribute('data-cat', it.idx);
+      c.setAttribute('aria-pressed', it.idx===activeCat ? 'true' : 'false');
+      c.addEventListener('click', function(){ selectCat(it.idx, c); });
+      box.appendChild(c);
     });
-    chips.appendChild(c);
   }
-  addChip('전체', P.length, -1);
-  CATS.forEach(function(c, i){ addChip(c.name, c.count, i); });
+
+  function syncChips(){
+    [].forEach.call(document.querySelectorAll('.chip[data-cat], .tc-chip[data-cat]'), function(x){
+      var on = Number(x.getAttribute('data-cat')) === activeCat;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function centerChip(c){
+    var box = c.parentNode;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    var br = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    var left = box.scrollLeft + (cr.left - br.left) - (box.clientWidth - cr.width) / 2;
+    box.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+
+  function selectCat(idx, fromChip){
+    activeCat = idx;
+    syncChips();
+    render(true);
+    if (fromChip) centerChip(fromChip);
+    document.getElementById('catalog').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  buildChips(chips, 'chip');
+  buildChips(topCats, 'tc-chip');
 
   function match(p){
     if(activeCat >= 0 && p[2] !== activeCat) return false;

@@ -144,6 +144,10 @@
   .tc-chip:hover{border-color:var(--leaf)}
   .tc-chip.on{background:var(--solid); border-color:var(--solid); color:#F6F3E9; font-weight:600}
   .tc-chip.on b{color:rgba(246,243,233,.72)}
+  @media (min-width:560px){
+    .tc-scroll{grid-template-columns:repeat(3,1fr); gap:8px}
+    .tc-chip{font-size:12.5px; padding:8px 12px}
+  }
   @media (min-width:820px){
     .topcats{padding:18px 0 15px}
     .tc-head h2{font-size:17px}

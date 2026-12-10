@@ -302,7 +302,13 @@
     transition:transform .18s ease, box-shadow .18s ease;
   }
   .pcard:hover{transform:translateY(-2px)}
-  .pcard .ph{display:block; aspect-ratio:1/1; overflow:hidden; background:var(--bg-2)}
+  .pcard .ph{display:block; position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--bg-2)}
+  .pcard .ph .pcount{
+    position:absolute; right:7px; bottom:7px; z-index:2; pointer-events:none;
+    background:rgba(17,24,19,.68); color:#F6F2E6; font-size:10.5px; font-weight:600;
+    letter-spacing:.01em; padding:3px 7px; border-radius:999px; line-height:1.3;
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  }
   .pcard .ph img{width:100%; height:100%; object-fit:cover; aspect-ratio:1/1}
   .pcard .ph.noimg{display:grid; place-items:center; font-size:28px; color:var(--muted)}
   .pcard .ph .sp{display:block; width:100%; height:100%; background-repeat:no-repeat}
@@ -391,6 +397,32 @@
   .panel .photo{position:relative; background:var(--bg-2)}
   .panel .photo img{width:100%; aspect-ratio:4/3; object-fit:cover}
   @media (min-width:760px){ .panel .photo img{aspect-ratio:16/9; max-height:46vh} }
+  /* ---------- product photo gallery ---------- */
+  .panel .gphoto{overflow:hidden; touch-action:pan-y}
+  .panel .gphoto img{transition:opacity .15s ease}
+  .panel .gnav{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+    width:38px; height:38px; border-radius:999px; display:grid; place-items:center;
+    background:rgba(17,24,19,.5); color:#fff; font-size:22px; line-height:1;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .panel .gnav.prev{left:10px}
+  .panel .gnav.next{right:10px}
+  .panel .gcount{
+    position:absolute; right:12px; bottom:12px; z-index:3;
+    background:rgba(17,24,19,.62); color:#F6F2E6; font-size:11.5px; font-weight:600;
+    padding:4px 9px; border-radius:999px; letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  }
+  .panel .gcount b{color:#fff}
+  .panel .gstrip{display:flex; gap:7px; overflow-x:auto; padding:9px 12px; background:var(--bg);
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; border-bottom:1px solid var(--line)}
+  .panel .gstrip::-webkit-scrollbar{display:none}
+  .panel .gthumb{flex:none; width:64px; height:64px; padding:0; border:2px solid transparent;
+    border-radius:9px; overflow:hidden; background:var(--bg-2); line-height:0; opacity:.72; transition:.15s}
+  .panel .gthumb img{width:100%; height:100%; object-fit:cover; aspect-ratio:auto}
+  .panel .gthumb.on{border-color:var(--leaf); opacity:1}
+  .panel .gthumb:hover{opacity:1}
   .panel .close{
     position:absolute; right:12px; top:12px; width:34px; height:34px; border-radius:999px;
     background:rgba(18,28,22,.55); color:#fff; font-size:18px; display:grid; place-items:center;
@@ -745,15 +777,18 @@
   }
 
   var GRID = 10;
+  var GALL = D.g || {};
+  function galCount(p){ return GALL[String(p[0])] || 1; }
   function photoHTML(p){
-    if (!p[5]) return '<span class="ph noimg">🌿</span>';
+    var n = galCount(p), cnt = n>1 ? '<span class="pcount">📷 '+n+'</span>' : '';
+    if (!p[5]) return '<span class="ph noimg">🌿'+cnt+'</span>';
     if (p[5].indexOf('s:') === 0){
       var a = p[5].split(':'); var cell = parseInt(a[2],10)||0;
       var r = Math.floor(cell/GRID), c = cell%GRID;
       var pos = (c*100/(GRID-1)).toFixed(2)+'% '+(r*100/(GRID-1)).toFixed(2)+'%';
-      return '<span class="ph"><i class="sp" role="img" aria-label="'+esc(p[1])+'" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i></span>';
+      return '<span class="ph"><i class="sp" role="img" aria-label="'+esc(p[1])+'" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i>'+cnt+'</span>';
     }
-    return '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async" width="480" height="480"></span>';
+    return '<span class="ph"><img src="'+p[5]+'" alt="'+esc(p[1])+'" loading="lazy" decoding="async" width="480" height="480">'+cnt+'</span>';
   }
 
   function photoCard(p){
@@ -864,20 +899,27 @@
       n.addEventListener('click', closeSheet);
     });
   }
-  function closeSheet(){ sheet.classList.remove('open'); document.body.classList.remove('lock'); }
+  function closeSheet(){ sheet.classList.remove('open'); document.body.classList.remove('lock'); galMove = null; }
   sheet.querySelector('.scrim').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+  document.addEventListener('keydown', function(e){
+    if (!sheet.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeSheet(); return; }
+    if (!galMove) return;
+    if (e.key === 'ArrowRight') { galMove(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { galMove(-1); e.preventDefault(); }
+  });
 
   function openProduct(p){
     var cat = catName(p[2]);
+    var pid = String(p[0]);
     var img = '';
     if (p[5] && p[5].indexOf('s:') === 0){
       var a = p[5].split(':'); var cell = parseInt(a[2],10)||0;
       var r = Math.floor(cell/GRID), c = cell%GRID;
       var pos = (c*100/(GRID-1)).toFixed(2)+'% '+(r*100/(GRID-1)).toFixed(2)+'%';
       img = '<div class="photo"><i class="sp" role="img" aria-label="'+esc(p[1])+'" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i></div>';
-    } else if (p[5]) {
-      img = '<div class="photo"><img src="'+p[5]+'" alt="'+esc(p[1])+'"></div>';
+    } else {
+      img = galleryHTML(p);
     }
     var specs = '';
     if(p[3]) specs = '<dl class="sp"><dt>규격·재질</dt><dd>'+esc(p[3])+'</dd></dl>';
@@ -900,6 +942,73 @@
         '<p style="font-size:11.5px;color:var(--muted);margin:6px 0 0">가격과 규격은 현장 실측과 자재 상황에 따라 달라질 수 있습니다.</p>'+
       '</div>'
     );
+    initGallery(p[1]);
+  }
+
+  /* ---------- 다각도 사진 갤러리 ---------- */
+  function gallerySrcs(p){
+    var pid = String(p[0]), n = galCount(p), out = [];
+    if (p[5] && p[5].indexOf('s:') !== 0) out.push(p[5]);
+    for (var i = 2; i <= n; i++) out.push('p/' + pid + '_' + i + '.jpg');
+    return out;
+  }
+
+  function galleryHTML(p){
+    var srcs = gallerySrcs(p);
+    if (!srcs.length) return '';
+    if (srcs.length === 1) return '<div class="photo"><img src="'+srcs[0]+'" alt="'+esc(p[1])+'"></div>';
+    var thumbs = srcs.map(function(s, i){
+      var t = (i === 0) ? s : s.replace(/^p\//, 'p/t/');
+      return '<button class="gthumb'+(i===0?' on':'')+'" data-i="'+i+'" data-src="'+s+'" aria-label="사진 '+(i+1)+'"><img src="'+t+'" alt="" loading="lazy" decoding="async"></button>';
+    }).join('');
+    return '<div class="photo gphoto">'+
+        '<img class="gmain" id="gm" src="'+srcs[0]+'" alt="'+esc(p[1])+' 사진 1">'+
+        '<button class="gnav prev" aria-label="이전 사진">‹</button>'+
+        '<button class="gnav next" aria-label="다음 사진">›</button>'+
+        '<span class="gcount"><b>1</b>/'+srcs.length+'</span>'+
+      '</div>'+
+      '<div class="gstrip" aria-label="사진 목록">'+thumbs+'</div>';
+  }
+
+  var galMove = null;
+  function initGallery(name){
+    galMove = null;
+    var main = panel.querySelector('#gm');
+    if (!main) return;
+    var thumbs = [].slice.call(panel.querySelectorAll('.gthumb'));
+    var srcs = thumbs.map(function(t){ return t.getAttribute('data-src'); });
+    var cnt = panel.querySelector('.gcount b');
+    var cur = 0;
+    function show(i){
+      cur = (i + srcs.length) % srcs.length;
+      main.src = srcs[cur];
+      main.alt = name + ' 사진 ' + (cur + 1);
+      if (cnt) cnt.textContent = cur + 1;
+      thumbs.forEach(function(t, k){ t.classList.toggle('on', k === cur); });
+      var on = thumbs[cur];
+      if (on && on.scrollIntoView) {
+        var box = on.parentNode;
+        if (box && box.scrollWidth > box.clientWidth) {
+          var br = box.getBoundingClientRect(), cr = on.getBoundingClientRect();
+          box.scrollLeft += (cr.left - br.left) - (box.clientWidth - cr.width) / 2;
+        }
+      }
+    }
+    thumbs.forEach(function(t){
+      t.addEventListener('click', function(){ show(parseInt(t.getAttribute('data-i'), 10) || 0); });
+    });
+    panel.querySelector('.gnav.prev').addEventListener('click', function(){ show(cur - 1); });
+    panel.querySelector('.gnav.next').addEventListener('click', function(){ show(cur + 1); });
+    var x0 = null;
+    var stage = main.parentNode;
+    stage.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    stage.addEventListener('touchend', function(e){
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, {passive:true});
+    galMove = function(d){ show(cur + d); };
   }
 
   function openFeatured(f){

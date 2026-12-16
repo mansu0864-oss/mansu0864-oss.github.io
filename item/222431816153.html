@@ -22,7 +22,7 @@ gtag('js',new Date());gtag('config','G-8PZDWDCLSG');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "강아지 화분 (가로 38cm · 높이 45cm)", "image": ["https://shgarden.kr/p/222431816153.jpg", "https://shgarden.kr/p/222431816153_2.jpg"], "description": "정원 강아지 화분 입고 되었습니다 싸이즈 가로38센치 높이45센치 입니다 판매가 65000원 전국 무료배송 합니다 문의 010 9772 0864 화분 다육이화분 다육화분 야생화 정원용품 정원소품 정원꾸미기…", "sku": "222431816153", "category": "정원소품,가드닝인형", "brand": {"@type": "Brand", "name": "신흥조경자재"}, "url": "https://shgarden.kr/item/222431816153.html", "offers": {"@type": "Offer", "url": "https://shgarden.kr/item/222431816153.html", "priceCurrency": "KRW", "price": "40000", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"name": "신흥조경자재", "telephone": "+82-10-9772-0864", "address": {"@type": "PostalAddress", "streetAddress": "금호읍 교대리 70-2", "addressLocality": "영천시", "addressRegion": "경상북도", "addressCountry": "KR"}, "@type": "HomeAndGardenStore", "areaServed": [{"@type": "City", "name": "영천시", "containedInPlace": {"@type": "AdministrativeArea", "name": "경상북도"}}, {"@type": "City", "name": "경산시", "containedInPlace": {"@type": "AdministrativeArea", "name": "경상북도"}}, {"@type": "AdministrativeArea", "name": "경상북도"}, {"@type": "AdministrativeArea", "name": "대구광역시"}]}}, "additionalProperty": [{"@type": "PropertyValue", "name": "가로", "value": "38cm"}, {"@type": "PropertyValue", "name": "높이", "value": "45cm"}], "size": "가로 38cm · 높이 45cm"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "신흥조경자재", "item": "https://shgarden.kr/"}, {"@type": "ListItem", "position": 2, "name": "정원소품,가드닝인형", "item": "https://shgarden.kr/#catalog"}, {"@type": "ListItem", "position": 3, "name": "강아지 화분 (가로 38cm · 높이 45cm)", "item": "https://shgarden.kr/item/222431816153.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "신흥조경자재", "item": "https://shgarden.kr/"}, {"@type": "ListItem", "position": 2, "name": "정원소품,가드닝인형", "item": "https://shgarden.kr/?cat=44#catalog"}, {"@type": "ListItem", "position": 3, "name": "강아지 화분 (가로 38cm · 높이 45cm)", "item": "https://shgarden.kr/item/222431816153.html"}]}</script>
 <style>
 :root{--bg:#F7F5F0;--bg2:#EFEBE1;--card:#fff;--ink:#1B211C;--muted:#6B6C63;--line:#E2DDD1;
 --green:#1D3B2F;--green2:#2C5744;--clay:#B56734;--shadow:0 1px 2px rgba(27,33,28,.06),0 8px 24px rgba(27,33,28,.06)}
@@ -98,47 +98,160 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:26px 0 34
 footer .brand{color:var(--ink);margin:0 0 8px;font-size:14px}
 footer p{margin:3px 0}
 footer a:hover{color:var(--ink)}
-.hublist{padding:22px 0 40px}
+.hublist{padding:22px 18px 40px}
 .hubcat{padding:26px 0 0}
 .hubcat h2{font-size:16px;margin:0 0 12px}
 .hubcat .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .hubcat .card .nm{-webkit-line-clamp:2}
 h1.hub{font-size:clamp(21px,3vw,27px);margin:16px 0 6px}
 .lede{color:var(--muted);font-size:14px;margin:0}
+/* ---------- site-wide nav / drawer / contact bar ---------- */
+.top-acts{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav{display:none;margin-left:auto;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.call-btn{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+@media (prefers-color-scheme:dark){.call-btn{color:#12150F}}
+.top-sms{display:none;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px;padding:8px 13px;border-radius:999px;white-space:nowrap}
+.top-sms:hover{border-color:var(--green2)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+@media (min-width:820px){.top-sms{display:inline-flex}}
+@media (min-width:1040px){.nav{display:flex}.top-acts{margin-left:auto}.menu-btn{display:none}}
+.top-in .brand{margin-right:4px}
+.catmenu{position:relative}
+.catmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.catmenu summary::-webkit-details-marker{display:none}
+.catmenu summary::after{content:'▾';font-size:10px;opacity:.7}
+.catmenu summary:hover{color:var(--ink)}
+.catmenu-panel{position:absolute;top:calc(100% + 14px);left:-16px;width:540px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(20,30,24,.16);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:2px;z-index:70}
+.catmenu-panel a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 10px;border-radius:8px;font-size:12.5px;color:var(--ink);line-height:1.4;word-break:keep-all}
+.catmenu-panel a:hover{background:var(--bg2)}
+.catmenu-panel a span{color:var(--muted);font-size:11px;flex:none}
+.drawer-scrim{position:fixed;inset:0;background:rgba(10,16,12,.5);z-index:70;opacity:0;visibility:hidden;transition:opacity .2s ease, visibility .2s ease}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(88vw,370px);background:var(--bg);z-index:80;transform:translateX(102%);transition:transform .25s cubic-bezier(.2,.7,.3,1);overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.2);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.drawer-open{overflow:hidden}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-scrim{opacity:1;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.drawer-title{font-weight:700;letter-spacing:-.01em}
+.drawer-close{width:36px;height:36px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:15px;line-height:1;cursor:pointer}
+.drawer-body{padding:4px 14px 0}
+.drawer-label{font-size:10.5px;letter-spacing:.16em;color:var(--clay);font-weight:700;margin:16px 6px 7px;text-transform:uppercase}
+.drawer-cats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.drawer-cats a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;line-height:1.35}
+.drawer-cats a b{font-weight:600;line-height:1.4;word-break:keep-all}
+.drawer-cats a span{font-size:10.5px;color:var(--muted)}
+.drawer-links a{display:block;padding:11px 6px;border-bottom:1px solid var(--line);font-size:14.5px;font-weight:600}
+.drawer-cta{display:grid;gap:8px;margin:18px 0 0}
+.drawer-cta .btn{padding:13px;justify-content:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(247,245,240,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;padding:13px 10px;font-size:14.5px;border-radius:12px;box-shadow:none}
+.bar .btn.p{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.bar{background:rgba(18,21,15,.94)}.bar .btn.p{color:#12150F}}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media (min-width:820px){.bar{display:none}body{padding-bottom:0}}
+/* price badges */
+.pb{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.01em;line-height:1.3;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pb.on{background:var(--green);color:#fff}
+.pb.off{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.pb.on{color:#12150F}}
+.card .ph{position:relative}
+.card .ph .pb{position:absolute;left:6px;top:6px;z-index:2;font-size:10px;padding:2px 6px}
+.pricebox .pb{font-size:11.5px;padding:4px 9px}
+.pricebox b.ask{font-size:18px;color:var(--ink);font-weight:700}
+.guide-links{padding:30px 0 0;border-top:1px solid var(--line);margin-top:26px}
+.guide-links h2{font-size:17px;margin:0 0 14px;letter-spacing:-.01em}
+.glinks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.glinks a{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow)}
+.glinks a:hover{border-color:var(--green2)}
+.glinks img{width:74px;height:74px;object-fit:cover;border-radius:8px}
+.glinks span{display:block;font-size:10.5px;color:var(--clay);font-weight:700;margin-bottom:2px}
+.glinks b{font-size:12.5px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.catmore{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--green);margin-left:10px}
+@media (prefers-color-scheme:dark){.catmore{color:var(--green2)}}
+/* hub tools */
+.hub-tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.hub-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:44px;box-shadow:var(--shadow)}
+.hub-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ink)}
+.hub-search button{color:var(--muted);font-size:16px;line-height:1;padding:4px}
+#hp{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;padding:0 12px;box-shadow:var(--shadow)}
+.hchips{position:sticky;top:56px;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:8px -18px 0;padding-left:18px;padding-right:18px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hchips::-webkit-scrollbar{display:none}
+.hchips a{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:600}
+.hchips a b{font-size:11px;font-weight:600;opacity:.65}
+.hchips a:hover{border-color:var(--green2);color:var(--ink)}
+.hcount{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.hcount b{color:var(--ink)}
+.hubcat .cnt{color:var(--muted);font-weight:500;font-size:13px}
+.hubcat{scroll-margin-top:122px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
-<a class="brand" href="/">🌿 신흥조경자재<small>정원 조경자재 카탈로그</small></a>
-<a class="top-call" href="tel:01097720864">📞 010-9772-0864</a>
+<a class="brand" href="/"><span class="mark">🌿</span><span>신흥조경자재<small>정원 조경자재 카탈로그</small></span></a>
+<nav class="nav" aria-label="주요 메뉴">
+<details class="catmenu"><summary>카테고리</summary><div class="catmenu-panel"><a href="/?cat=36#catalog">동물조형물, 인조잔디, 야자수<span>167</span></a><a href="/?cat=37#catalog">석재,석등,불상,조각품<span>238</span></a><a href="/?cat=38#catalog">가제보,야외가구,온실,돔하우스<span>140</span></a><a href="/?cat=39#catalog">화분<span>23</span></a><a href="/?cat=40#catalog">철재 아치 우체통 바베큐그릴<span>74</span></a><a href="/?cat=41#catalog">그네<span>18</span></a><a href="/?cat=42#catalog">정원 테이블 야외테이블<span>56</span></a><a href="/?cat=43#catalog">벤치<span>16</span></a><a href="/?cat=44#catalog">정원소품,가드닝인형<span>79</span></a><a href="/?cat=45#catalog">파라솔,야자매트,썬베드,라탄<span>16</span></a><a href="/?cat=46#catalog">led 조형물,가로등<span>20</span></a><a href="/?cat=47#catalog">분수<span>2</span></a><a href="/?cat=48#catalog">테마 인물 조형물<span>147</span></a></div></details>
+<a href="/#featured">대표 제품</a>
+<a href="/#catalog">전체 제품</a>
+<a href="/guides/">실제 시공 사례</a>
+<a href="/#visit">오시는 길</a>
+</nav>
+<div class="top-acts">
+<a class="top-sms" href="sms:01097720864?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%8B%A0%ED%9D%A5%EC%A1%B0%EA%B2%BD%EC%9E%90%EC%9E%AC%20%27%EA%B0%95%EC%95%84%EC%A7%80%20%ED%99%94%EB%B6%84%20%28%EA%B0%80%EB%A1%9C%2038cm%20%C2%B7%20%EB%86%92%EC%9D%B4%2045cm%29%27%20%28%EC%A0%9C%ED%92%88%EB%B2%88%ED%98%B8%20222431816153%29%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자 문의</a>
+<a class="call-btn" href="tel:01097720864">📞 010-9772-0864</a>
+<button class="menu-btn" type="button" data-drawer-open aria-controls="drawer" aria-expanded="false" aria-label="메뉴 열기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
 </div></header>
+<div class="drawer-scrim" data-drawer-close></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="전체 메뉴">
+<div class="drawer-head"><span class="drawer-title">🌿 신흥조경자재</span><button class="drawer-close" type="button" data-drawer-close aria-label="메뉴 닫기">✕</button></div>
+<div class="drawer-body">
+<p class="drawer-label">카테고리</p>
+<div class="drawer-cats"><a href="/?cat=36#catalog"><b>동물조형물, 인조잔디, 야자수</b><span>167개</span></a><a href="/?cat=37#catalog"><b>석재,석등,불상,조각품</b><span>238개</span></a><a href="/?cat=38#catalog"><b>가제보,야외가구,온실,돔하우스</b><span>140개</span></a><a href="/?cat=39#catalog"><b>화분</b><span>23개</span></a><a href="/?cat=40#catalog"><b>철재 아치 우체통 바베큐그릴</b><span>74개</span></a><a href="/?cat=41#catalog"><b>그네</b><span>18개</span></a><a href="/?cat=42#catalog"><b>정원 테이블 야외테이블</b><span>56개</span></a><a href="/?cat=43#catalog"><b>벤치</b><span>16개</span></a><a href="/?cat=44#catalog"><b>정원소품,가드닝인형</b><span>79개</span></a><a href="/?cat=45#catalog"><b>파라솔,야자매트,썬베드,라탄</b><span>16개</span></a><a href="/?cat=46#catalog"><b>led 조형물,가로등</b><span>20개</span></a><a href="/?cat=47#catalog"><b>분수</b><span>2개</span></a><a href="/?cat=48#catalog"><b>테마 인물 조형물</b><span>147개</span></a></div>
+<p class="drawer-label">둘러보기</p>
+<div class="drawer-links">
+<a href="/#featured">대표 제품</a>
+<a href="/#catalog">전체 제품 찾기</a>
+<a href="/item/">제품 전체 목록</a>
+<a href="/guides/">실제 시공 사례·가이드</a>
+<a href="/#faq">자주 묻는 질문</a>
+<a href="/#visit">오시는 길</a>
+</div>
+<div class="drawer-cta"><a class="btn p" href="tel:01097720864">📞 010-9772-0864 전화하기</a><a class="btn" href="sms:01097720864?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%8B%A0%ED%9D%A5%EC%A1%B0%EA%B2%BD%EC%9E%90%EC%9E%AC%20%27%EA%B0%95%EC%95%84%EC%A7%80%20%ED%99%94%EB%B6%84%20%28%EA%B0%80%EB%A1%9C%2038cm%20%C2%B7%20%EB%86%92%EC%9D%B4%2045cm%29%27%20%28%EC%A0%9C%ED%92%88%EB%B2%88%ED%98%B8%20222431816153%29%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자로 문의</a></div>
+</div>
+</aside>
 <main class="wrap">
-<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/#catalog">정원소품,가드닝인형</a><span>›</span>강아지 화분 (가로 38cm · 높이 45cm)</nav>
+<nav class="crumb" aria-label="위치"><a href="/">홈</a><span>›</span><a href="/?cat=44#catalog">정원소품,가드닝인형</a><span>›</span>강아지 화분 (가로 38cm · 높이 45cm)</nav>
 <article class="product">
-<div class="photo gal" id="gal" data-name="강아지 화분 (가로 38cm · 높이 45cm)"><img class="main" id="galMain" src="../p/222431816153.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 1" width="900" height="900"><button class="nav prev" aria-label="이전 사진">‹</button><button class="nav next" aria-label="다음 사진">›</button><span class="cnt"><b id="galIdx">1</b>/2</span><div class="gal-thumbs"><button class="on" data-src="../p/222431816153.jpg" aria-label="사진 1"><img src="../p/222431816153.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 1" loading="lazy"></button><button class="" data-src="../p/222431816153_2.jpg" aria-label="사진 2"><img src="../p/t/222431816153_2.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 2" loading="lazy"></button></div></div>
+<div class="photo gal" id="gal" data-name="강아지 화분 (가로 38cm · 높이 45cm)"><img class="main" id="galMain" src="../p/222431816153.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 1" width="900" height="900"><button class="nav prev" aria-label="이전 사진">‹</button><button class="nav next" aria-label="다음 사진">›</button><span class="cnt"><b id="galIdx">1</b>/2</span><div class="gal-thumbs"><button class="on" data-src="../p/222431816153.jpg" aria-label="사진 1"><img src="../p/222431816153.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 1" loading="lazy" width="150" height="150"></button><button class="" data-src="../p/222431816153_2.jpg" aria-label="사진 2"><img src="../p/t/222431816153_2.jpg" alt="강아지 화분 (가로 38cm · 높이 45cm) 사진 2" loading="lazy" width="150" height="150"></button></div></div>
 <div class="info">
 <span class="cat">정원소품,가드닝인형</span>
 <h1>강아지 화분 (가로 38cm · 높이 45cm)</h1>
 
-<div class="pricebox"><span class="k">가격</span><b>40,000원</b></div>
+<div class="pricebox"><span class="k">가격</span><span class="pb on">가격 있음</span><b>40,000원</b></div>
 <p class="desc">정원 강아지 화분 입고 되었습니다 싸이즈 가로38센치 높이45센치 입니다 판매가 65000원 전국 무료배송 합니다 문의 010 9772 0864 화분 다육이화분 다육화분 야생화 정원용품 정원소품 정원꾸미기…</p>
 <div class="acts">
 <a class="btn p" href="tel:01097720864">📞 010-9772-0864 전화 상담</a>
-<a class="btn" href="/">전체 카탈로그 보기</a>
+<a class="btn" href="sms:01097720864?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%8B%A0%ED%9D%A5%EC%A1%B0%EA%B2%BD%EC%9E%90%EC%9E%AC%20%27%EA%B0%95%EC%95%84%EC%A7%80%20%ED%99%94%EB%B6%84%20%28%EA%B0%80%EB%A1%9C%2038cm%20%C2%B7%20%EB%86%92%EC%9D%B4%2045cm%29%27%20%28%EC%A0%9C%ED%92%88%EB%B2%88%ED%98%B8%20222431816153%29%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자로 문의</a>
 <a class="btn" href="https://blog.naver.com/mansu1222/222431816153" target="_blank" rel="noopener">블로그 원문 보기</a>
+
+<a class="btn" href="/#catalog">전체 카탈로그 보기</a>
 </div>
 <div class="shop">
 <div><span class="k">주소</span><span>경북 영천시 금호읍 교대리 70-2</span></div>
 <div><span class="k">전화</span><a href="tel:01097720864">010-9772-0864</a></div>
 <div><span class="k">이메일</span><a href="mailto:mansu0864@nate.com">mansu0864@nate.com</a></div>
-<div><span class="k">영업시간</span><span>매일 08:00 ~ 19:00 (전시장 직접 방문 상담)</span></div>
+<div><span class="k">영업시간</span><span>매일 09:00 ~ 18:00 (전시장 직접 방문 상담)</span></div>
 </div>
 <p class="note">문의하실 때 제품명(제품번호 222431816153)을 알려주시면 빠르게 안내해 드립니다. 사진의 색상은 촬영 환경에 따라 실제와 다를 수 있습니다.</p>
 </div>
 </article>
 <section class="related"><div>
-<h2>같은 카테고리 · 정원소품,가드닝인형 제품</h2>
-<div class="grid"><a class="card" href="222410970053.html"><div class="ph"><img src="../p/222410970053.jpg" alt="황동 불독 조형물" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">황동 불독 조형물</div><div class="pr">전화 문의</div></div></a><a class="card" href="222406613003.html"><div class="ph"><img src="../p/222406613003.jpg" alt="자전거 소년소녀 화분세트" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">자전거 소년소녀 화분세트</div><div class="pr">55,000원</div></div></a><a class="card" href="222370687374.html"><div class="ph"><img src="../p/222370687374.jpg" alt="오리 소년소녀 화분 세트 (높이 45cm)" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">오리 소년소녀 화분 세트 (높이 45cm)</div><div class="pr">55,000원</div></div></a><a class="card" href="222321602288.html"><div class="ph"><img src="../p/222321602288.jpg" alt="백설공주조형물 백설공주와일곱난쟁이" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">백설공주조형물 백설공주와일곱난쟁이</div><div class="pr">전화 문의</div></div></a><a class="card" href="222313487641.html"><div class="ph"><img src="../p/222313487641.jpg" alt="백설공주 백설공주 조형물" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">백설공주 백설공주 조형물</div><div class="pr">전화 문의</div></div></a><a class="card" href="222252628081.html"><div class="ph"><img src="../p/222252628081.jpg" alt="소년소녀 화분 세트 (가로 38cm · 높이 48cm)" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">소년소녀 화분 세트 (가로 38cm · 높이 48cm)</div><div class="pr">55,000원</div></div></a></div>
+<h2>같은 카테고리 · 정원소품,가드닝인형 제품<a class="catmore" href="/?cat=44#catalog">같은 카테고리 전체 보기 →</a></h2>
+<div class="grid"><a class="card" href="222410970053.html"><div class="ph"><span class="pb off">견적 문의</span><img src="../p/222410970053.jpg" alt="황동 불독 조형물" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">황동 불독 조형물</div><div class="pr">견적 문의</div></div></a><a class="card" href="222406613003.html"><div class="ph"><span class="pb on">가격 있음</span><img src="../p/222406613003.jpg" alt="자전거 소년소녀 화분세트" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">자전거 소년소녀 화분세트</div><div class="pr">55,000원</div></div></a><a class="card" href="222370687374.html"><div class="ph"><span class="pb on">가격 있음</span><img src="../p/222370687374.jpg" alt="오리 소년소녀 화분 세트 (높이 45cm)" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">오리 소년소녀 화분 세트 (높이 45cm)</div><div class="pr">55,000원</div></div></a><a class="card" href="222321602288.html"><div class="ph"><span class="pb off">견적 문의</span><img src="../p/222321602288.jpg" alt="백설공주조형물 백설공주와일곱난쟁이" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">백설공주조형물 백설공주와일곱난쟁이</div><div class="pr">견적 문의</div></div></a><a class="card" href="222313487641.html"><div class="ph"><span class="pb off">견적 문의</span><img src="../p/222313487641.jpg" alt="백설공주 백설공주 조형물" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">백설공주 백설공주 조형물</div><div class="pr">견적 문의</div></div></a><a class="card" href="222252628081.html"><div class="ph"><span class="pb on">가격 있음</span><img src="../p/222252628081.jpg" alt="소년소녀 화분 세트 (가로 38cm · 높이 48cm)" loading="lazy" width="300" height="300"></div><div class="bd"><div class="nm">소년소녀 화분 세트 (가로 38cm · 높이 48cm)</div><div class="pr">55,000원</div></div></a></div>
+</div></section>
+<section class="guide-links"><div>
+<h2>실제 시공 사례·가이드</h2>
+<div class="glinks"><a href="/guides/gazebo-sunroom-penthouse-guide.html"><img src="/guides/img/outdoor-01.jpg" alt="" loading="lazy" width="74" height="74"><div><span>선택 가이드</span><b>가제보·썬룸·정원 펜트하우스 — 우리 마당에 맞는 야외 공간 고르는 법</b></div></a><a href="/guides/winter-frp-sculpture-care.html"><img src="/guides/img/winter-01.jpg" alt="" loading="lazy" width="74" height="74"><div><span>관리 가이드</span><b>겨울철 FRP 조형물 관리법 — 정원·카페 야외 포토존 배치 가이드</b></div></a><a href="/guides/knight-bronze-180.html"><img src="/guides/img/knight-bronze-01.jpg" alt="" loading="lazy" width="74" height="74"><div><span>제품 이야기</span><b>중세기사 FRP 조형물 180cm 브론즈 — 정원·카페 입구 포토존</b></div></a><a href="/guides/knight-silver-shield-180.html"><img src="/guides/img/knight-silver-01.jpg" alt="" loading="lazy" width="74" height="74"><div><span>제품 이야기</span><b>방패 든 중세기사 FRP 조형물 180cm 실버 — 성문 지키는 정원 포토존</b></div></a></div>
 </div></section>
 </main>
 <script>
@@ -156,8 +269,14 @@ m.addEventListener('click',function(){show(i+1);});})();
 <footer><div class="wrap">
 <p class="brand">🌿 신흥조경자재</p>
 <p>대표 김만수 · 경북 영천시 금호읍 교대리 70-2</p>
-<p>전화 <a href="tel:01097720864">010-9772-0864</a> · 이메일 <a href="mailto:mansu0864@nate.com">mansu0864@nate.com</a> · <a href="https://blog.naver.com/mansu1222" target="_blank" rel="noopener">네이버 블로그</a></p>
-<p style="margin-top:8px">제품 가격과 규격은 현장 실측과 자재 상황에 따라 달라질 수 있습니다. 표시되지 않은 가격은 전화로 문의해 주세요.</p>
+<p>전화 <a href="tel:01097720864">010-9772-0864</a> · <a href="sms:01097720864?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%8B%A0%ED%9D%A5%EC%A1%B0%EA%B2%BD%EC%9E%90%EC%9E%AC%20%27%EA%B0%95%EC%95%84%EC%A7%80%20%ED%99%94%EB%B6%84%20%28%EA%B0%80%EB%A1%9C%2038cm%20%C2%B7%20%EB%86%92%EC%9D%B4%2045cm%29%27%20%28%EC%A0%9C%ED%92%88%EB%B2%88%ED%98%B8%20222431816153%29%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자로 문의</a> · 이메일 <a href="mailto:mansu0864@nate.com">mansu0864@nate.com</a> · <a href="https://blog.naver.com/mansu1222" target="_blank" rel="noopener">네이버 블로그</a></p>
+<p><a href="/guides/">실제 시공 사례·가이드</a> · <a href="/item/">제품 전체 목록</a> · <a href="/#catalog">카테고리별 제품 찾기</a></p>
+<p style="margin-top:8px">제품 가격과 규격은 현장 실측과 자재 상황에 따라 달라질 수 있습니다. 표시되지 않은 가격은 견적 문의로 남겨 주세요.</p>
 </div></footer>
+<nav class="bar" aria-label="빠른 연락">
+<a class="btn p" href="tel:01097720864">📞 전화하기</a>
+<a class="btn" href="sms:01097720864?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%8B%A0%ED%9D%A5%EC%A1%B0%EA%B2%BD%EC%9E%90%EC%9E%AC%20%27%EA%B0%95%EC%95%84%EC%A7%80%20%ED%99%94%EB%B6%84%20%28%EA%B0%80%EB%A1%9C%2038cm%20%C2%B7%20%EB%86%92%EC%9D%B4%2045cm%29%27%20%28%EC%A0%9C%ED%92%88%EB%B2%88%ED%98%B8%20222431816153%29%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자로 문의</a>
+</nav>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

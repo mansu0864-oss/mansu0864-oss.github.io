@@ -1,5 +1,43 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 엔진 크롤러 허용 (인용·요약 목적)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+# AI가 읽기 쉬운 사이트 요약: https://shgarden.kr/llms.txt
 Sitemap: https://shgarden.kr/sitemap.xml
 Sitemap: https://shgarden.kr/sitemap-products.xml

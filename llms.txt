@@ -35,6 +35,7 @@
 - [홈·전체 카탈로그](https://shgarden.kr/): 카테고리별 제품, 가격, 전시장 위치·연락처
 - [제품 전체 목록](https://shgarden.kr/item/): 카테고리별 996개 제품 목록
 - [가이드](https://shgarden.kr/guides/): 관리법·선택 기준을 정리한 글
+  - [석재조형물·정원석등·돌벤치 고르는 법과 배치 가이드](https://shgarden.kr/guides/stone-garden-sculpture-guide.html)
   - [대형 화분·플랜터 고르는 법과 배치 가이드](https://shgarden.kr/guides/large-pot-planter-guide.html)
   - [정원 그네·벤치·야외 테이블 고르는 법](https://shgarden.kr/guides/garden-swing-bench-table-guide.html)
   - [가제보·썬룸·정원 펜트하우스 고르는 법](https://shgarden.kr/guides/gazebo-sunroom-penthouse-guide.html)

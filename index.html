@@ -287,6 +287,7 @@
     min-width:0;
   }
   .search input::placeholder{color:var(--muted)}
+  .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
   .search .clear{display:none; color:var(--muted); font-size:18px; line-height:1; padding:4px}
   .search.has .clear{display:block}
 
@@ -637,6 +638,63 @@
   .bar .btn.primary{background:var(--solid);color:#F6F3E9}
   .bar .btn.line{border:1px solid var(--line);background:var(--card);color:var(--ink)}
   @media (min-width:820px){ .bar{display:none} }
+
+  /* ===== 2026-12-28: 첫 화면 돋보기 검색창 ===== */
+  .hero-search{position:relative;z-index:6;width:100%;max-width:580px;margin:0 0 18px}
+  .hs-form{display:flex;align-items:center;gap:8px;height:54px;padding:0 7px 0 18px;border-radius:999px;background:#FCFBF6;border:1.5px solid rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(4,12,8,.34);color:#1B211C;transition:border-color .15s, box-shadow .15s}
+  .hs-form:focus-within{border-color:#EBC79A;box-shadow:0 0 0 4px rgba(235,199,154,.36),0 10px 30px rgba(4,12,8,.34)}
+  .hs-ico{flex:none;color:#2C5744}
+  .hs-form input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15.5px;color:#1B211C;letter-spacing:-.01em}
+  .hs-form input::placeholder{color:#7E8074;font-size:14px;opacity:1}
+  .hs-form input::-webkit-search-cancel-button,.hs-form input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .hs-clear{display:none;flex:none;width:34px;height:34px;border-radius:999px;place-items:center;color:#6B6C63;font-size:15px;line-height:1;padding:0}
+  .hs-clear:hover{background:#EFEBE1;color:#1B211C}
+  .hs-form.has .hs-clear{display:grid}
+  .hs-go{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 17px;border-radius:999px;background:#1D3B2F;color:#F6F3E9;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .hs-go:hover{background:#2C5744}
+  @media (max-width:400px){
+    .hero-search{margin-bottom:16px}
+    .hs-form{height:50px;padding:0 5px 0 14px;gap:5px}
+    .hs-form input{font-size:15px}
+    .hs-form input::placeholder{font-size:13px}
+    .hs-go{padding:0 13px;height:38px}
+  }
+  /* 검색 결과 미리보기 드롭다운 */
+  .hs-panel{position:fixed;z-index:58;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 55px rgba(10,20,14,.32);text-align:left;font-size:14px;line-height:1.5}
+  .hs-panel.open{display:block}
+  .hs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 15px 7px;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+  .hs-head b{color:var(--ink);font-weight:700}
+  .hs-list{list-style:none;margin:0;padding:0 6px 6px}
+  .hs-list li{margin:0;padding:0}
+  .hs-row{display:flex;align-items:center;gap:11px;width:100%;padding:7px 9px;border-radius:11px;text-align:left;color:var(--ink)}
+  .hs-row:hover,.hs-row.on{background:var(--bg-2)}
+  .hs-thumb{flex:none;position:relative;display:block;width:48px;height:48px;border-radius:9px;overflow:hidden;background:var(--bg-2)}
+  .hs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .hs-thumb .sp{display:block;width:100%;height:100%;background-repeat:no-repeat}
+  .hs-thumb .noimg{display:grid;place-items:center;width:100%;height:100%;font-size:20px;color:var(--muted)}
+  .hs-tx{flex:1;min-width:0}
+  .hs-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+  .hs-row.on .hs-name,.hs-row:hover .hs-name{color:var(--green)}
+  .hs-sub{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hs-price{flex:none;font-size:12px;font-weight:700;color:var(--clay);white-space:nowrap;text-align:right}
+  .hs-price.none{color:var(--muted);font-weight:600}
+  .hs-foot{display:block;width:100%;padding:12px 14px;border-top:1px solid var(--line);background:var(--bg-2);font-size:13px;font-weight:700;color:var(--green);text-align:center}
+  .hs-foot:hover{color:var(--green-soft)}
+  .hs-empty{padding:20px 16px 18px;text-align:center}
+  .hs-empty b{display:block;font-size:14.5px;font-weight:700;color:var(--ink)}
+  .hs-empty p{margin:5px 0 13px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .hs-acts{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+  .hs-ebtn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .hs-ebtn.solid{background:var(--solid);border-color:var(--solid);color:#F6F3E9}
+  .hs-recs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 14px 13px}
+  .hs-rec{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink);font-weight:600}
+  .hs-rec:hover{border-color:var(--leaf);color:var(--green)}
+  /* 카탈로그 0건 안내 */
+  .empty .empty-in b{display:block;font-size:16px;color:var(--ink);font-weight:700}
+  .empty .empty-in p{margin:6px 0 14px;font-size:13px}
+  .empty .empty-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .empty .ebtn{display:inline-flex;align-items:center;gap:5px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+  .empty .ebtn.solid{background:var(--solid);border-color:var(--solid);color:#F6F3E9}
 </style>
 </head>
 <body>
@@ -707,6 +765,15 @@
     <span class="eyebrow">경북 영천 · 금호읍 교대리</span>
     <h1>신흥조경자재<br><em>정원 조형물과 야외 공간</em></h1>
     <p class="lead">영천 금호읍에서 FRP 조형물·가제보·썬룸·정원 펜트하우스를 만들고 전국 어디든 시공합니다.</p>
+    <form class="hero-search" id="heroSearch" role="search" action="/" method="get" autocomplete="off">
+      <div class="hs-form" id="hsForm">
+        <svg class="hs-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="hq" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="제품 검색" aria-controls="hsPanel" aria-expanded="false" placeholder="제품 검색 — 초가정자, 공룡, 화분, 파고라">
+        <button class="hs-clear" type="button" id="hClear" aria-label="검색어 지우기">✕</button>
+        <button class="hs-go" type="submit">검색</button>
+      </div>
+    </form>
+    <div class="hs-panel" id="hsPanel" aria-live="polite" aria-label="검색 결과 미리보기"></div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="tel:01097720864">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.6 3.5 9 3l1.6 4.1-2 1.6a12 12 0 0 0 6.7 6.7l1.6-2 4.1 1.6-.5 2.4a2.3 2.3 0 0 1-2.5 1.8A16.5 16.5 0 0 1 4.8 6a2.3 2.3 0 0 1 1.8-2.5Z"/></svg>
@@ -981,7 +1048,7 @@
   /* ---------- catalog ---------- */
   var chips = document.getElementById('chips');
   var activeCats = [];
-  var query = '', priceFilter = 'all', CHUNK = 60, shown = 0, filtered = [];
+  var query = '', queryRaw = '', queryTokens = [], priceFilter = 'all', CHUNK = 60, shown = 0, filtered = [];
   var grid = document.getElementById('grid');
   var meta = document.getElementById('meta'), emptyEl = document.getElementById('empty');
   var more = document.getElementById('showall');
@@ -996,7 +1063,7 @@
     return m ? Number(m[1].replace(/,/g,'')) : null;
   }
 
-  P.forEach(function(p){ p.push((p[1]+' '+p[3]+' '+catName(p[2])).toLowerCase()); });
+  P.forEach(function(p){ p.push((p[1]+' '+(p[3]||'')+' '+catName(p[2])+' '+(p[4]||'')).toLowerCase()); });
 
   var CHIP_SET = [{label:'전체', count:P.length, idx:-1}];
   CATS.forEach(function(c, i){ CHIP_SET.push({label:prettyCat(c.name), count:c.count, idx:i}); });
@@ -1069,6 +1136,7 @@
       var u = new URL(window.location.href);
       if (activeCats.length) u.searchParams.set('cat', activeCats.map(function(i){ return CATS[i].no; }).join(','));
       else u.searchParams.delete('cat');
+      if (queryRaw) u.searchParams.set('q', queryRaw); else u.searchParams.delete('q');
       history.replaceState(null, '', u.pathname + (u.search ? u.search : '') + u.hash);
     } catch(e){}
   }
@@ -1091,6 +1159,12 @@
       });
       if (idxs.length) activeCats = idxs;
     }
+    var qm = /[?&]q=([^&]*)/.exec(location.search);
+    if (qm){
+      try { queryRaw = decodeURIComponent(qm[1].replace(/\+/g, ' ')).trim(); } catch(e){ queryRaw = ''; }
+      query = queryRaw.toLowerCase();
+      queryTokens = splitQuery(queryRaw);
+    }
   })();
   document.addEventListener('click', function(e){
     var a = e.target.closest ? e.target.closest('a[href*="?cat="]') : null;
@@ -1103,9 +1177,26 @@
     document.body.classList.remove('drawer-open');
   });
 
+  var SYN = {'선룸':['썬룸'],'썬룸':['선룸'],'퍼골라':['파고라'],'파고라':['퍼골라'],'선베드':['썬베드'],'썬베드':['선베드']};
+  function splitQuery(raw){ return String(raw||'').toLowerCase().split(/\s+/).filter(Boolean); }
+  function tokenHit(hay, t){
+    if (hay.indexOf(t) >= 0) return true;
+    var s = SYN[t];
+    if (s){ for (var i=0;i<s.length;i++){ if (hay.indexOf(s[i]) >= 0) return true; } }
+    return false;
+  }
+  function productHit(p, toks){
+    for (var i=0;i<toks.length;i++){ if (!tokenHit(p[6], toks[i])) return false; }
+    return true;
+  }
+  function searchAll(raw){
+    var toks = splitQuery(raw);
+    if (!toks.length) return [];
+    return P.filter(function(p){ return productHit(p, toks); });
+  }
   function match(p){
     if (activeCats.length && activeCats.indexOf(p[2]) < 0) return false;
-    if (query && p[6].indexOf(query) < 0) return false;
+    if (queryTokens.length && !productHit(p, queryTokens)) return false;
     if (!priceMatch(p)) return false;
     return true;
   }
@@ -1121,12 +1212,20 @@
     shown += slice.length;
     if (reset) {
       var priced = filtered.filter(function(p){ return priceNumOf(p[0]) !== null; }).length;
-      meta.innerHTML = (query ? '검색 결과 ' : '') + '<strong>'+num(total)+'</strong>개 제품' +
+      meta.innerHTML = (query ? '‘'+esc(queryRaw)+'’ 검색 결과 ' : '') + '<strong>'+num(total)+'</strong>개 제품' +
         '<span class="subline">가격 있음 '+num(priced)+'개 · 견적 문의 '+num(total - priced)+'개</span>';
     }
     if (shown < total) { more.style.display='inline'; more.textContent = '더 보기 (' + num(shown) + ' / ' + num(total) + ')'; }
     else if (total > CHUNK) { more.style.display='inline'; more.textContent = '접기'; }
     else { more.style.display='none'; }
+    if (!total && query) {
+      emptyEl.innerHTML = '<div class="empty-in"><b>‘'+esc(queryRaw)+'’ 검색 결과가 없어요</b>'+
+        '<p>다른 검색어로 찾아보시거나 전화·문자로 문의해 주세요.<br>예: 초가정자, 공룡, 화분, 파고라, 석등</p>'+
+        '<div class="empty-acts"><button type="button" class="ebtn" data-empty-clear>검색어 지우기</button>'+
+        '<a class="ebtn solid" href="tel:01097720864">📞 전화 문의</a><a class="ebtn" href="sms:01097720864">💬 문자 문의</a></div></div>';
+    } else if (!total) {
+      emptyEl.textContent = '찾으시는 제품이 없습니다. 다른 이름으로 검색하시거나 전화로 문의해 주세요.';
+    }
     emptyEl.style.display = total ? 'none' : 'block';
     grid.style.display = total ? 'grid' : 'none';
   }
@@ -1168,17 +1267,225 @@
     if (shown >= filtered.length) render(true); else render(false);
   });
 
+  /* ---------- 돋보기 검색창 (첫 화면 + 카탈로그 동기화) ---------- */
   var q = document.getElementById('q'), box = document.getElementById('searchBox');
-  var qTimer = null;
-  q.addEventListener('input', function(){
-    query = q.value.trim().toLowerCase();
+  var heroSearch = document.getElementById('heroSearch');
+  var hq = document.getElementById('hq'), hsForm = document.getElementById('hsForm');
+  var hsPanel = document.getElementById('hsPanel'), hClear = document.getElementById('hClear');
+  var qTimer = null, hsOpen = false, hsRows = [], hsActive = -1, hsResults = [];
+  var RECS = ['초가정자','공룡','화분','파고라','석등','벤치','철재 아치','12지신'];
+
+  if (queryRaw) { q.value = queryRaw; hq.value = queryRaw; }
+  box.classList.toggle('has', !!q.value);
+  hsForm.classList.toggle('has', !!hq.value);
+
+  function syncInputs(src){
+    if (src !== 'catalog' && q.value !== queryRaw) q.value = queryRaw;
+    if (src !== 'hero' && hq.value !== queryRaw) hq.value = queryRaw;
     box.classList.toggle('has', !!q.value);
+    hsForm.classList.toggle('has', !!hq.value);
+  }
+
+  function applyQuery(raw, src, immediate){
+    queryRaw = String(raw == null ? '' : raw).trim();
+    query = queryRaw.toLowerCase();
+    queryTokens = splitQuery(query);
+    syncInputs(src);
+    syncUrl();
     clearTimeout(qTimer);
-    qTimer = setTimeout(function(){ render(true); }, 120);
+    if (immediate) render(true);
+    else qTimer = setTimeout(function(){ render(true); }, 90);
+  }
+
+  function resetFilters(){
+    if (activeCats.length || priceFilter !== 'all'){
+      activeCats = []; priceFilter = 'all';
+      buildChips(); buildPriceChips();
+    }
+  }
+
+  function thumbHTML(p){
+    if (!p[5]) return '<span class="hs-thumb"><span class="noimg">🌿</span></span>';
+    if (p[5].indexOf('s:') === 0){
+      var a = p[5].split(':'); var cell = parseInt(a[2],10)||0;
+      var r = Math.floor(cell/GRID), c = cell%GRID;
+      var pos = (c*100/(GRID-1)).toFixed(2)+'% '+(r*100/(GRID-1)).toFixed(2)+'%';
+      return '<span class="hs-thumb"><i class="sp" style="background-image:url(p/sp'+a[1]+'.jpg);background-size:'+(GRID*100)+'%;background-position:'+pos+'"></i></span>';
+    }
+    return '<span class="hs-thumb"><img src="'+esc(p[5])+'" alt="" loading="lazy" decoding="async"></span>';
+  }
+
+  function placePanel(){
+    if (!hsOpen) return;
+    var r = hsForm.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(r.width, vw - 16);
+    var left = Math.min(Math.max(8, r.left), vw - w - 8);
+    var top = Math.round(r.bottom + 8);
+    var reserve = vw < 820 ? 86 : 16;
+    var maxH = Math.max(180, Math.min(470, vh - top - reserve));
+    hsPanel.style.left = Math.round(left) + 'px';
+    hsPanel.style.top = top + 'px';
+    hsPanel.style.width = Math.round(w) + 'px';
+    hsPanel.style.maxHeight = Math.round(maxH) + 'px';
+  }
+
+  function renderPanel(){
+    if (!hsOpen) return;
+    var raw = hq.value.trim();
+    var html = '';
+    hsResults = []; hsActive = -1;
+    hq.removeAttribute('aria-activedescendant');
+    if (!raw){
+      html = '<div class="hs-head"><b>추천 검색어</b><span>제품명·카테고리·재질로 찾아보세요</span></div>'+
+        '<div class="hs-recs">' + RECS.map(function(r){ return '<button type="button" class="hs-rec" data-rec="'+esc(r)+'">'+esc(r)+'</button>'; }).join('') + '</div>';
+    } else {
+      hsResults = searchAll(raw);
+      var total = hsResults.length, top = hsResults.slice(0, 5);
+      if (total){
+        html = '<div class="hs-head"><span><b>‘'+esc(raw)+'’</b> 검색 결과 <b>'+num(total)+'</b>개</span>'+(total>5?'<span>상위 5개 미리보기</span>':'')+'</div>'+
+          '<ul class="hs-list">' + top.map(function(p, i){
+            var priced = priceNumOf(p[0]) !== null;
+            return '<li><button type="button" class="hs-row" id="hsOpt'+i+'" data-hs-i="'+i+'">'+thumbHTML(p)+
+              '<span class="hs-tx"><span class="hs-name">'+esc(p[1])+'</span><span class="hs-sub">'+esc(catName(p[2]))+'</span></span>'+
+              '<span class="hs-price'+(priced?'':' none')+'">'+esc(priced ? priceOf(p[0]) : '견적 문의')+'</span></button></li>';
+          }).join('') + '</ul>'+
+          '<button type="button" class="hs-foot" data-hs-all>전체 '+num(total)+'개 결과 보기 · 제품 목록으로 ↓</button>';
+      } else {
+        html = '<div class="hs-empty"><b>‘'+esc(raw)+'’ 검색 결과가 없어요</b>'+
+          '<p>다른 검색어로 찾아보시거나 전화·문자로 문의해 주세요.<br>예: 초가정자, 공룡, 화분, 파고라, 석등</p>'+
+          '<div class="hs-acts"><button type="button" class="hs-ebtn" data-hs-clear>검색어 지우기</button>'+
+          '<a class="hs-ebtn solid" href="tel:01097720864">📞 전화 문의</a><a class="hs-ebtn" href="sms:01097720864">💬 문자 문의</a></div></div>';
+      }
+    }
+    hsPanel.innerHTML = html;
+    hsRows = [].slice.call(hsPanel.querySelectorAll('.hs-row'));
+    placePanel();
+    hsPanel.scrollTop = 0;
+  }
+
+  function openPanel(){
+    if (!hsOpen){ hsOpen = true; hsPanel.classList.add('open'); hq.setAttribute('aria-expanded','true'); }
+    renderPanel();
+  }
+  function closePanel(){
+    if (!hsOpen) return;
+    hsOpen = false; hsActive = -1;
+    hsPanel.classList.remove('open');
+    hq.setAttribute('aria-expanded','false');
+    hq.removeAttribute('aria-activedescendant');
+  }
+
+  function pickResult(i){
+    var p = hsResults[i];
+    if (!p) return;
+    closePanel();
+    if (queryRaw) applyQuery(queryRaw, 'hero', true);
+    openProduct(p);
+  }
+
+  function submitHeroSearch(){
+    var raw = hq.value.trim();
+    if (!raw){ openPanel(); hq.focus(); return; }
+    closePanel();
+    resetFilters();
+    applyQuery(raw, 'hero', true);
+    try { hq.blur(); } catch(e){}
+    setTimeout(function(){
+      var cat = document.getElementById('catalog');
+      if (cat) cat.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 30);
+  }
+
+  function clearQuery(target){
+    closePanel();
+    if (target === 'hero') hq.value = '';
+    if (target === 'catalog') q.value = '';
+    applyQuery('', target || 'none', true);
+    if (target === 'hero'){
+      try { hq.focus({preventScroll:true}); } catch(e){ hq.focus(); }
+      openPanel();
+    } else if (target === 'catalog'){
+      try { q.focus({preventScroll:true}); } catch(e){ q.focus(); }
+    }
+  }
+
+  hq.addEventListener('focus', function(){ openPanel(); });
+  hq.addEventListener('input', function(){
+    if (hq.value.trim()) resetFilters();
+    applyQuery(hq.value, 'hero');
+    openPanel();
   });
-  document.getElementById('clear').addEventListener('click', function(e){
-    e.preventDefault(); q.value=''; query=''; box.classList.remove('has'); render(true); q.focus();
+  hq.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      if (!hsOpen) openPanel();
+      if (!hsRows.length) return;
+      e.preventDefault();
+      if (e.key === 'ArrowDown') hsActive = (hsActive + 1) % hsRows.length;
+      else hsActive = (hsActive - 1 + hsRows.length) % hsRows.length;
+      hsRows.forEach(function(r, i){ r.classList.toggle('on', i === hsActive); });
+      var on = hsRows[hsActive];
+      if (on){
+        hq.setAttribute('aria-activedescendant', on.id);
+        if (on.scrollIntoView) on.scrollIntoView({block:'nearest'});
+      }
+    } else if (e.key === 'Escape'){
+      closePanel();
+    } else if (e.key === 'Enter'){
+      if (hsActive >= 0 && hsRows[hsActive]){
+        e.preventDefault();
+        pickResult(parseInt(hsRows[hsActive].getAttribute('data-hs-i'), 10));
+      }
+    }
   });
+  heroSearch.addEventListener('submit', function(e){ e.preventDefault(); submitHeroSearch(); });
+  hClear.addEventListener('click', function(e){ e.preventDefault(); clearQuery('hero'); });
+
+  hsPanel.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-rec],[data-hs-i],[data-hs-all],[data-hs-clear]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-rec')){
+      hq.value = t.getAttribute('data-rec');
+      resetFilters();
+      applyQuery(hq.value, 'hero', true);
+      try { hq.focus({preventScroll:true}); } catch(err){ hq.focus(); }
+      openPanel();
+    } else if (t.hasAttribute('data-hs-i')){
+      pickResult(parseInt(t.getAttribute('data-hs-i'), 10));
+    } else if (t.hasAttribute('data-hs-all')){
+      submitHeroSearch();
+    } else if (t.hasAttribute('data-hs-clear')){
+      clearQuery('hero');
+    }
+  });
+
+  q.addEventListener('input', function(){ applyQuery(q.value, 'catalog'); });
+  document.getElementById('clear').addEventListener('click', function(e){ e.preventDefault(); clearQuery('catalog'); });
+  emptyEl.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-empty-clear]') : null;
+    if (t) clearQuery('catalog');
+  });
+
+  document.addEventListener('click', function(e){
+    if (!hsOpen) return;
+    if (e.target.closest && e.target.closest('.top-search-btn')) return;
+    if (heroSearch.contains(e.target) || hsPanel.contains(e.target)) return;
+    closePanel();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && hsOpen && !sheet.classList.contains('open')) closePanel();
+  });
+  window.addEventListener('scroll', function(){ if (hsOpen) placePanel(); }, {passive:true});
+  window.addEventListener('resize', function(){ if (hsOpen) placePanel(); });
+
+  window.SHINK_OPEN_SEARCH = function(){
+    try {
+      window.scrollTo({top:0, behavior:'smooth'});
+      try { hq.focus({preventScroll:true}); } catch(err){ hq.focus(); }
+      openPanel();
+      setTimeout(function(){ if (hsOpen) placePanel(); }, 60);
+    } catch(e){}
+  };
 
   if (D.nomap){
     var mb = document.getElementById('mapbox');
@@ -1190,7 +1497,9 @@
   var np2 = document.getElementById('nProd2'); if(np2) np2.textContent = num(P.length);
 
   buildChips(); buildPriceChips(); render(true);
-  if (activeCats.length && location.hash === '#catalog') {
+  if (queryRaw) {
+    setTimeout(function(){ document.getElementById('catalog').scrollIntoView({block:'start'}); }, 120);
+  } else if (activeCats.length && location.hash === '#catalog') {
     setTimeout(function(){ document.getElementById('catalog').scrollIntoView({block:'start'}); }, 80);
   }
 
